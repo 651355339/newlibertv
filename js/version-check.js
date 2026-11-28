@@ -30,7 +30,7 @@ async function fetchVersion(url, errorMessage, options = {}) {
 async function checkForUpdates() {
     try {
         // 获取当前版本
-        let currentVersion = '202611281337';
+        let currentVersion = '202611281340';
         try {
             const fetchedCurrent = await fetchVersion('/VERSION.txt', '获取当前版本失败', {
                 cache: 'no-store'

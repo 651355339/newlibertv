@@ -74,30 +74,9 @@ const API_SITES = {
         api: 'https://bfzyapi.com/api.php/provide/vod',
         name: '暴风资源',
     },
-    tyyszy: {
-        api: 'https://tyyszy.com/api.php/provide/vod',
-        name: '天涯资源',
-    },
     xiaomaomi: {
         api: 'https://zy.xmm.hk/api.php/provide/vod',
         name: '小猫咪资源',
-    },
-    wolong: {
-        api: 'https://wolongzyw.com/api.php/provide/vod',
-        name: '卧龙资源',
-    },
-    jisu: {
-        api: 'https://jszyapi.com/api.php/provide/vod',
-        name: '极速资源',
-        detail: 'https://jszyapi.com',
-    },
-    dbzy: {
-        api: 'https://dbzy.tv/api.php/provide/vod',
-        name: '豆瓣资源',
-    },
-    mozhua: {
-        api: 'https://mozhuazy.com/api.php/provide/vod',
-        name: '魔爪资源',
     },
     yinghua: {
         api: 'https://m3u8.apiyhzy.com/api.php/provide/vod',
@@ -115,6 +94,12 @@ const API_SITES = {
         api: 'https://cj.lziapi.com/api.php/provide/vod/',
         name: '量子资源站'
     },
+    // 2026-11-28 删除（服务端真实响应已证实不可用，不是网络问题）：
+    // tyyszy 天涯  -> 200 + 正文「暂不支持搜索」，搜索接口已停用
+    // wolong 卧龙  -> 200 + 反爬 HTML 页面，接口已换成反爬模板
+    // mozhua 魔爪  -> 同上（与卧龙同一 IP 157.90.33.73、同一套模板）
+    // jisu   极速  -> 403 Cloudflare「Just a moment...」挑战页
+    // dbzy   豆瓣  -> 同上，被 Cloudflare 拦截
     // testSource: {
     //     api: 'https://www.example.com/api.php/provide/vod',
     //     name: '空内容测试源',
