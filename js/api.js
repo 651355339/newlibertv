@@ -45,7 +45,7 @@ async function handleApiRequest(url) {
                     throw new Error(`API请求失败: ${response.status}`);
                 }
                 
-                const data = await response.json();
+                const data = await parseJsonSafely(response);
                 
                 // 检查JSON格式的有效性
                 if (!data || !Array.isArray(data.list)) {
@@ -138,7 +138,7 @@ async function handleApiRequest(url) {
                 }
                 
                 // 解析JSON
-                const data = await response.json();
+                const data = await parseJsonSafely(response);
                 
                 // 检查返回的数据是否有效
                 if (!data || !data.list || !Array.isArray(data.list) || data.list.length === 0) {
@@ -394,7 +394,7 @@ async function handleAggregatedSearch(searchQuery) {
                 throw new Error(`${source}源请求失败: ${response.status}`);
             }
             
-            const data = await response.json();
+            const data = await parseJsonSafely(response);
             
             if (!data || !Array.isArray(data.list)) {
                 throw new Error(`${source}源返回的数据格式无效`);
@@ -509,7 +509,7 @@ async function handleMultipleCustomSearch(searchQuery, customApiUrls) {
                 throw new Error(`自定义API ${index+1} 请求失败: ${response.status}`);
             }
             
-            const data = await response.json();
+            const data = await parseJsonSafely(response);
             
             if (!data || !Array.isArray(data.list)) {
                 throw new Error(`自定义API ${index+1} 返回的数据格式无效`);
@@ -630,7 +630,7 @@ async function testSiteAvailability(apiUrl) {
             return false;
         }
         
-        const data = await response.json();
+        const data = await parseJsonSafely(response);
         
         // 检查API响应的有效性
         return data && data.code !== 400 && Array.isArray(data.list);

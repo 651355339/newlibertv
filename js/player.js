@@ -1521,9 +1521,9 @@ async function testVideoSourceSpeed(sourceKey, vodId) {
             return { speed: -1, error: '获取失败' };
         }
         
-        const data = await response.json();
+        const data = await parseJsonSafely(response);
         
-        if (!data.episodes || data.episodes.length === 0) {
+        if (!data || !data.episodes || data.episodes.length === 0) {
             return { speed: -1, error: '无播放源' };
         }
         
@@ -1746,9 +1746,9 @@ async function switchToResource(sourceKey, vodId) {
         const cacheBuster = `&_t=${timestamp}`;
         const response = await fetch(`/api/detail?id=${encodeURIComponent(vodId)}${apiParams}${cacheBuster}`);
         
-        const data = await response.json();
+        const data = await parseJsonSafely(response);
         
-        if (!data.episodes || data.episodes.length === 0) {
+        if (!data || !data.episodes || data.episodes.length === 0) {
             showToast('未找到播放资源', 'error');
             hideLoading();
             return;

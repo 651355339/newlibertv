@@ -21,98 +21,44 @@ const SITE_CONFIG = {
 };
 
 // API站点配置
+// 2026-11-28 清理：以下源已失效/停用搜索/被 Cloudflare 拦截，暂时注释保留
+// dyttzy(电影天堂)、ruyi(如意)、bfzy(暴风)、tyyszy(天涯，返回“暂不支持搜索”)、
+// xiaomaomi(小猫咪)、wolong(卧龙)、jisu(极速，403)、dbzy(豆瓣，Cloudflare 拦截)、
+// mozhua(魔爪，无结果)、yinghua(樱花)、wwzy(旺旺短剧)、ikun、lzi(量子)
 const API_SITES = {
-     dyttzy: {
-        api: 'http://caiji.dyttzyapi.com/api.php/provide/vod',
-        name: '电影天堂资源',
-        detail: 'http://caiji.dyttzyapi.com', 
-    },
-    ruyi: {
-        api: 'https://cj.rycjapi.com/api.php/provide/vod',
-        name: '如意资源',
-    },
-    bfzy: {
-        api: 'https://bfzyapi.com/api.php/provide/vod',
-        name: '暴风资源',
-    },
-    tyyszy: {
-        api: 'https://tyyszy.com/api.php/provide/vod',
-        name: '天涯资源',
-    },
-    xiaomaomi: {
-        api: 'https://zy.xmm.hk/api.php/provide/vod',
-        name: '小猫咪资源',
-    },
     ffzy: {
+        api: 'https://api.ffzyapi.com/api.php/provide/vod',
+        name: '非凡资源',
+        detail: 'https://api.ffzyapi.com',
+    },
+    ffzy5: {
         api: 'http://ffzy5.tv/api.php/provide/vod',
         name: '非凡影视',
-        detail: 'http://ffzy5.tv', 
+        detail: 'http://ffzy5.tv',
     },
-    // heimuer: {
-    //     api: 'https://json.heimuer.xyz/api.php/provide/vod',
-    //     name: '黑木耳',
-    //     detail: 'https://heimuer.tv', 
-    // },
-    zy360: {
-        api: 'https://360zy.com/api.php/provide/vod',
-        name: '360资源',
+    wujin: {
+        api: 'https://api.wujinapi.com/api.php/provide/vod',
+        name: '无尽资源',
     },
-    // iqiyi: {
-    //     api: 'https://www.iqiyizyapi.com/api.php/provide/vod',
-    //     name: 'iqiyi资源',
-    // },
-    wolong: {
-        api: 'https://wolongzyw.com/api.php/provide/vod',
-        name: '卧龙资源',
-    }, 
-    // hwba: {
-    //     api: 'https://cjhwba.com/api.php/provide/vod',
-    //     name: '华为吧资源',
-    // },
-    jisu: {
-        api: 'https://jszyapi.com/api.php/provide/vod',
-        name: '极速资源',
-        detail: 'https://jszyapi.com', 
-    },
-    dbzy: {
-        api: 'https://dbzy.tv/api.php/provide/vod',
-        name: '豆瓣资源',
-    },
-    mozhua: {
-        api: 'https://mozhuazy.com/api.php/provide/vod',
-        name: '魔爪资源',
+    zuid: {
+        api: 'https://api.zuidapi.com/api.php/provide/vod',
+        name: '最大资源',
     },
     mdzy: {
         api: 'https://www.mdzyapi.com/api.php/provide/vod',
         name: '魔都资源',
     },
-    zuid: {
-        api: 'https://api.zuidapi.com/api.php/provide/vod',
-        name: '最大资源'
+    modu: {
+        api: 'https://caiji.moduapi.cc/api.php/provide/vod',
+        name: '魔都采集',
     },
-    yinghua: {
-        api: 'https://m3u8.apiyhzy.com/api.php/provide/vod',
-        name: '樱花资源'
+    zy360: {
+        api: 'https://360zy.com/api.php/provide/vod',
+        name: '360资源',
     },
     baidu: {
         api: 'https://api.apibdzy.com/api.php/provide/vod',
-        name: '百度云资源'
-    },
-    wujin: {
-        api: 'https://api.wujinapi.me/api.php/provide/vod',
-        name: '无尽资源'
-    },
-    wwzy: {
-        api: 'https://wwzy.tv/api.php/provide/vod',
-        name: '旺旺短剧'
-    },
-    ikun: {
-        api: 'https://ikunzyapi.com/api.php/provide/vod',
-        name: 'iKun资源'
-    },
-    lzi: {
-        api: 'https://cj.lziapi.com/api.php/provide/vod/',
-        name: '量子资源站'
+        name: '百度云资源',
     },
     // testSource: {
     //     api: 'https://www.example.com/api.php/provide/vod',
@@ -214,3 +160,21 @@ const CUSTOM_API_CONFIG = {
 
 // 隐藏内置黄色采集站API的变量
 const HIDE_BUILTIN_ADULT_APIS = false;
+
+// 安全解析上游响应：部分采集站异常时返回纯文本（如“暂不支持搜索”），直接 .json() 会抛 SyntaxError
+async function parseJsonSafely(response) {
+    try {
+        const text = await response.text();
+        if (!text) return null;
+        const trimmed = text.trim();
+        if (trimmed[0] !== '{' && trimmed[0] !== '[') {
+            console.warn('上游返回非 JSON 内容:', trimmed.slice(0, 60));
+            return null;
+        }
+        return JSON.parse(trimmed);
+    } catch (error) {
+        console.warn('解析上游响应失败:', error.message);
+        return null;
+    }
+}
+window.parseJsonSafely = parseJsonSafely;

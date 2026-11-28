@@ -1,6 +1,17 @@
 // 全局变量
-let selectedAPIs = JSON.parse(localStorage.getItem('selectedAPIs') || '["tyyszy","dyttzy", "bfzy", "ruyi"]'); // 默认选中资源
+let selectedAPIs = JSON.parse(localStorage.getItem('selectedAPIs') || '[]'); // 默认选中资源（首次加载时自动启用全部内置源）
 let customAPIs = JSON.parse(localStorage.getItem('customAPIs') || '[]'); // 存储自定义API列表
+
+// 清理已失效的源：升级后 localStorage 里可能残留已下线的源 key，会导致搜索静默返回空
+function sanitizeSelectedAPIs() {
+    const builtInKeys = Object.keys(API_SITES).filter(key => !API_SITES[key].adult);
+    const valid = selectedAPIs.filter(id => id.startsWith('custom_') || API_SITES[id]);
+    if (valid.length === 0 || valid.length !== selectedAPIs.length) {
+        selectedAPIs = valid.length > 0 ? valid : builtInKeys;
+        localStorage.setItem('selectedAPIs', JSON.stringify(selectedAPIs));
+    }
+    return selectedAPIs;
+}
 
 // 添加当前播放的集数索引
 let currentEpisodeIndex = 0;
@@ -13,6 +24,9 @@ let episodesReversed = false;
 
 // 页面初始化
 document.addEventListener('DOMContentLoaded', function () {
+    // 清理失效源并确保至少选中一个源（老用户 localStorage 残留旧源会搜索不到）
+    sanitizeSelectedAPIs();
+
     // 初始化API复选框
     initAPICheckboxes();
 
@@ -27,8 +41,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // 设置默认API选择（如果是第一次加载）
     if (!localStorage.getItem('hasInitializedDefaults')) {
-        // 默认选中资源
-        selectedAPIs = ["tyyszy", "bfzy", "dyttzy", "ruyi"];
+        // 默认选中全部内置（非成人）资源源
+        selectedAPIs = Object.keys(API_SITES).filter(key => !API_SITES[key].adult);
         localStorage.setItem('selectedAPIs', JSON.stringify(selectedAPIs));
 
         // 默认选中过滤开关

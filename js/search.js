@@ -39,7 +39,7 @@ async function searchByAPIAndKeyWord(apiId, query) {
             return [];
         }
         
-        const data = await response.json();
+        const data = await parseJsonSafely(response);
         
         if (!data || !data.list || !Array.isArray(data.list) || data.list.length === 0) {
             return [];
@@ -88,7 +88,7 @@ async function searchByAPIAndKeyWord(apiId, query) {
                         
                         if (!pageResponse.ok) return [];
                         
-                        const pageData = await pageResponse.json();
+                        const pageData = await parseJsonSafely(pageResponse);
                         
                         if (!pageData || !pageData.list || !Array.isArray(pageData.list)) return [];
                         

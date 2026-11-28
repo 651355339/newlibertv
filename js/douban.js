@@ -206,10 +206,10 @@ async function fillAndSearchWithDouban(title) {
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
     
-    // 确保豆瓣资源API被选中
-    if (typeof selectedAPIs !== 'undefined' && !selectedAPIs.includes('dbzy')) {
-        // 在设置中勾选豆瓣资源API复选框
-        const doubanCheckbox = document.querySelector('input[id="api_dbzy"]');
+    // 确保搜索用的资源源被选中（豆瓣源已下线，改用当前可用的非凡资源）
+    if (typeof selectedAPIs !== 'undefined' && !selectedAPIs.includes('ffzy')) {
+        // 在设置中勾选非凡资源API复选框
+        const doubanCheckbox = document.querySelector('input[id="api_ffzy"]');
         if (doubanCheckbox) {
             doubanCheckbox.checked = true;
             
@@ -218,7 +218,7 @@ async function fillAndSearchWithDouban(title) {
                 updateSelectedAPIs();
             } else {
                 // 如果函数不可用，则手动添加到selectedAPIs
-                selectedAPIs.push('dbzy');
+                selectedAPIs.push('ffzy');
                 localStorage.setItem('selectedAPIs', JSON.stringify(selectedAPIs));
                 
                 // 更新选中API计数（如果有这个元素）
@@ -228,7 +228,7 @@ async function fillAndSearchWithDouban(title) {
                 }
             }
             
-            showToast('已自动选择豆瓣资源API', 'info');
+            showToast('已自动选择非凡资源API', 'info');
         }
     }
     
@@ -523,7 +523,7 @@ async function fetchDoubanData(url, externalSignal) {
             throw new Error(`HTTP error! Status: ${response.status}`);
         }
         
-        return await response.json();
+        return await parseJsonSafely(response);
     } catch (err) {
         if (err.name === 'AbortError' || (externalSignal && externalSignal.aborted)) {
             throw err;
