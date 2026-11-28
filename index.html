@@ -80,6 +80,7 @@
                     <button onclick="selectAllAPIs(true)" class="px-2 py-1 bg-[#333] hover:bg-[#444] text-white text-xs rounded">全选</button>
                     <button onclick="selectAllAPIs(false)" class="px-2 py-1 bg-[#333] hover:bg-[#444] text-white text-xs rounded">全不选</button>
                     <button onclick="selectAllAPIs(true, true)" class="px-2 py-1 bg-[#333] hover:bg-[#444] text-white text-xs rounded">全选普通资源</button>
+                    <button onclick="runSourceHealthCheck(true)" id="sourceHealthBtn" class="px-2 py-1 bg-[#333] hover:bg-[#444] text-white text-xs rounded">重新检测源</button>
                 </div>
                 
                 <!-- API选择区域 - 使用滚动区域 -->
@@ -415,6 +416,7 @@
     </script>
     <script src="js/config.js"></script>
     <script src="js/proxy-auth.js"></script>
+    <script src="js/source-health.js"></script>
     <script src="js/customer_site.js"></script>
     <script src="js/ui.js"></script>
     <script src="js/api.js"></script>

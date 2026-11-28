@@ -1,5 +1,10 @@
 async function searchByAPIAndKeyWord(apiId, query) {
     try {
+        // 健康检查判定为失效的内置源直接跳过，避免每次搜索白等超时
+        if (typeof isSourceDead === 'function' && isSourceDead(apiId)) {
+            return [];
+        }
+
         let apiUrl, apiName, apiBaseUrl;
         
         // 处理自定义API

@@ -27,8 +27,20 @@ document.addEventListener('DOMContentLoaded', function () {
     // 清理失效源并确保至少选中一个源（老用户 localStorage 残留旧源会搜索不到）
     sanitizeSelectedAPIs();
 
+    // 后台探测内置源可用性（结果缓存 6 小时），失效源会在搜索时自动跳过
+    if (typeof runSourceHealthCheck === 'function') {
+        runSourceHealthCheck().then(() => {
+            if (typeof renderSourceHealthMarks === 'function') renderSourceHealthMarks();
+        }).catch(() => {});
+    }
+
     // 初始化API复选框
     initAPICheckboxes();
+
+    // 先用缓存里的检测结果渲染一次状态标记
+    if (typeof renderSourceHealthMarks === 'function') {
+        renderSourceHealthMarks();
+    }
 
     // 初始化自定义API列表
     renderCustomAPIsList();
@@ -103,7 +115,7 @@ function initAPICheckboxes() {
                    class="form-checkbox h-3 w-3 text-blue-600 bg-[#222] border border-[#333]" 
                    ${checked ? 'checked' : ''} 
                    data-api="${apiKey}">
-            <label for="api_${apiKey}" class="ml-1 text-xs text-gray-400 truncate">${api.name}</label>
+            <label for="api_${apiKey}" class="ml-1 text-xs text-gray-400 truncate">${api.name}<span class="source-health-marks ml-1 text-[10px]" data-health-for="${apiKey}"></span></label>
         `;
         normaldiv.appendChild(checkbox);
 
@@ -648,15 +660,25 @@ async function search() {
         return;
     }
 
+    // 跳过健康检查判定失效的源（除非所有选中源都失效，那就原样搜，让用户看到空结果而不是被拦）
+    const aliveAPIs = (typeof isSourceDead === 'function')
+        ? selectedAPIs.filter(id => id.startsWith('custom_') || !isSourceDead(id))
+        : selectedAPIs;
+    const searchTargets = aliveAPIs.length > 0 ? aliveAPIs : selectedAPIs;
+    const skippedCount = selectedAPIs.length - searchTargets.length;
+    if (skippedCount > 0) {
+        console.info(`[搜索] 跳过 ${skippedCount} 个标记为失效的源`);
+    }
+
     showLoading();
 
     try {
         // 保存搜索历史
         saveSearchHistory(query);
 
-        // 从所有选中的API源搜索
+        // 从所有选中的API源搜索（已跳过失效源）
         let allResults = [];
-        const searchPromises = selectedAPIs.map(apiId => 
+        const searchPromises = searchTargets.map(apiId => 
             searchByAPIAndKeyWord(apiId, query)
         );
 

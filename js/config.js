@@ -21,17 +21,16 @@ const SITE_CONFIG = {
 };
 
 // API站点配置
-// 2026-11-28 清理：以下源已失效/停用搜索/被 Cloudflare 拦截，暂时注释保留
-// dyttzy(电影天堂)、ruyi(如意)、bfzy(暴风)、tyyszy(天涯，返回“暂不支持搜索”)、
-// xiaomaomi(小猫咪)、wolong(卧龙)、jisu(极速，403)、dbzy(豆瓣，Cloudflare 拦截)、
-// mozhua(魔爪，无结果)、yinghua(樱花)、wwzy(旺旺短剧)、ikun、lzi(量子)
+// 说明：内置源不再手工判定生死。每个源的实际可用性由 js/source-health.js 启动后自动探测，
+// 探测失败的源会在设置面板里标为“失效”，并在搜索时自动跳过（结果缓存 6 小时，可手动重新检测）。
 const API_SITES = {
-    ffzy: {
+    // —— 实测可用的源（优先）——
+    ffzyapi: {
         api: 'https://api.ffzyapi.com/api.php/provide/vod',
         name: '非凡资源',
         detail: 'https://api.ffzyapi.com',
     },
-    ffzy5: {
+    ffzy: {
         api: 'http://ffzy5.tv/api.php/provide/vod',
         name: '非凡影视',
         detail: 'http://ffzy5.tv',
@@ -59,6 +58,62 @@ const API_SITES = {
     baidu: {
         api: 'https://api.apibdzy.com/api.php/provide/vod',
         name: '百度云资源',
+    },
+
+    // —— 原有源（保留，交给健康探测判断是否还活着）——
+    dyttzy: {
+        api: 'http://caiji.dyttzyapi.com/api.php/provide/vod',
+        name: '电影天堂资源',
+        detail: 'http://caiji.dyttzyapi.com',
+    },
+    ruyi: {
+        api: 'https://cj.rycjapi.com/api.php/provide/vod',
+        name: '如意资源',
+    },
+    bfzy: {
+        api: 'https://bfzyapi.com/api.php/provide/vod',
+        name: '暴风资源',
+    },
+    tyyszy: {
+        api: 'https://tyyszy.com/api.php/provide/vod',
+        name: '天涯资源',
+    },
+    xiaomaomi: {
+        api: 'https://zy.xmm.hk/api.php/provide/vod',
+        name: '小猫咪资源',
+    },
+    wolong: {
+        api: 'https://wolongzyw.com/api.php/provide/vod',
+        name: '卧龙资源',
+    },
+    jisu: {
+        api: 'https://jszyapi.com/api.php/provide/vod',
+        name: '极速资源',
+        detail: 'https://jszyapi.com',
+    },
+    dbzy: {
+        api: 'https://dbzy.tv/api.php/provide/vod',
+        name: '豆瓣资源',
+    },
+    mozhua: {
+        api: 'https://mozhuazy.com/api.php/provide/vod',
+        name: '魔爪资源',
+    },
+    yinghua: {
+        api: 'https://m3u8.apiyhzy.com/api.php/provide/vod',
+        name: '樱花资源'
+    },
+    wwzy: {
+        api: 'https://wwzy.tv/api.php/provide/vod',
+        name: '旺旺短剧'
+    },
+    ikun: {
+        api: 'https://ikunzyapi.com/api.php/provide/vod',
+        name: 'iKun资源'
+    },
+    lzi: {
+        api: 'https://cj.lziapi.com/api.php/provide/vod/',
+        name: '量子资源站'
     },
     // testSource: {
     //     api: 'https://www.example.com/api.php/provide/vod',

@@ -362,7 +362,8 @@ async function handleSpecialSourceDetail(id, sourceCode) {
 async function handleAggregatedSearch(searchQuery) {
     // 获取可用的API源列表（排除aggregated和custom）
     const availableSources = Object.keys(API_SITES).filter(key => 
-        key !== 'aggregated' && key !== 'custom'
+        key !== 'aggregated' && key !== 'custom' &&
+        !(typeof isSourceDead === 'function' && isSourceDead(key))
     );
     
     if (availableSources.length === 0) {
