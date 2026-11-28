@@ -74,6 +74,11 @@ const API_SITES = {
         api: 'https://bfzyapi.com/api.php/provide/vod',
         name: '暴风资源',
     },
+    // 魔爪：之前与卧龙同 IP、同模板，按要求保留，是否可用由健康自检判定
+    mozhua: {
+        api: 'https://mozhuazy.com/api.php/provide/vod',
+        name: '魔爪资源',
+    },
     xiaomaomi: {
         api: 'https://zy.xmm.hk/api.php/provide/vod',
         name: '小猫咪资源',
@@ -97,7 +102,6 @@ const API_SITES = {
     // 2026-11-28 删除（服务端真实响应已证实不可用，不是网络问题）：
     // tyyszy 天涯  -> 200 + 正文「暂不支持搜索」，搜索接口已停用
     // wolong 卧龙  -> 200 + 反爬 HTML 页面，接口已换成反爬模板
-    // mozhua 魔爪  -> 同上（与卧龙同一 IP 157.90.33.73、同一套模板）
     // jisu   极速  -> 403 Cloudflare「Just a moment...」挑战页
     // dbzy   豆瓣  -> 同上，被 Cloudflare 拦截
     // testSource: {
